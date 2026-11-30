@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uphaar & Co. — Luxury Gift Hampers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config={theme:{extend:{colors:{ivory:'#FAF7F2',espresso:'#1C1917',maroon:'#5C1A24',gold:'#B48A3E'},fontFamily:{serif:['Playfair Display','serif'],sans:['Plus Jakarta Sans','sans-serif']}}}}
+  </script>
+  <style>
+    html{scroll-behavior:smooth} body{background:#FAF7F2;color:#1C1917;font-family:'Plus Jakarta Sans',sans-serif} .card{transition:.25s} .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(28,25,23,.12)}
+  </style>
+</head>
+<body>
+  <div class="bg-espresso text-[#E6C88B] text-center py-2 px-3 text-xs font-semibold">Complimentary Delivery above ₹1,499 • Use code <b class="text-white">GIFT10</b> for 10% OFF</div>
+  <header class="sticky top-0 z-30 border-b border-stone-200 bg-[#FAF7F2]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-maroon text-[#E6C88B] grid place-items-center text-xl">🎁</div><div><div class="font-serif text-2xl font-bold text-maroon leading-none">Uphaar & Co.</div><div class="text-[9px] font-bold tracking-[.18em] text-[#8E6926] mt-1">BESPOKE LUXURY GIFTING</div></div></a>
+      <div class="flex gap-2"><button onclick="openTrack()" class="px-3 py-2 rounded-full border border-stone-300 bg-white text-xs sm:text-sm">Track Order</button><button onclick="toggleCart(true)" class="px-4 py-2 rounded-full bg-maroon text-white text-xs sm:text-sm font-bold">Gift Bag <span id="cartCount" class="ml-1 bg-gold text-espresso rounded-full px-2">0</span></button></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="bg-gradient-to-br from-espresso via-[#3D1017] to-maroon text-white py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+        <div><div class="text-xs text-[#E6C88B] font-bold mb-4">✦ HANDCRAFTED • PERSONALIZED • PAN-INDIA</div><h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">Timeless Gift Trunks & <span class="text-[#E6C88B] italic">Custom Photo</span> Hampers</h1><p class="text-white/80 mt-5 max-w-xl">Curated keepsakes, artisanal chocolates and personalized photo frames wrapped with signature satin ribbons.</p><div class="mt-7 flex gap-3 flex-wrap"><a href="#photo" class="px-5 py-3 rounded-xl bg-gold text-espresso font-bold text-sm">Create Photo Hamper</a><a href="#shop" class="px-5 py-3 rounded-xl border border-gold/50 text-[#E6C88B] font-bold text-sm">Explore Hampers</a></div></div>
+        <div id="spotlight"></div>
+      </div>
+    </section>
+
+    <section id="photo" class="py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4"><div class="mb-7"><div class="text-xs text-maroon font-bold tracking-widest">📷 PERSONALIZED KEEPSAKE STUDIO</div><h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Custom Photo Frame Hampers</h2></div><div id="photoGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div></div>
+    </section>
+
+    <section id="shop" class="pb-16"><div class="max-w-7xl mx-auto px-4"><div class="flex justify-between items-end mb-7"><div><div class="text-xs font-bold tracking-widest text-[#8E6926]">SIGNATURE COLLECTION</div><h2 class="font-serif text-3xl sm:text-4xl font-bold">Curated Gift Hampers</h2></div><select id="category" onchange="renderProducts()" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm"><option>All</option><option>Festive</option><option>Wedding</option><option>Corporate</option><option>Birthday</option></select></div><div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div></div></section>
+  </main>
+
+  <footer class="bg-espresso text-white/70 py-9"><div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between gap-4"><div><b class="font-serif text-xl text-white">Uphaar & Co.</b><div class="text-xs mt-1">© 2026 Luxury & Photo Gift Hampers</div></div><div class="flex gap-5 text-xs"><a href="#photo">Photo Hampers</a><a href="#shop">Shop</a><button onclick="openTrack()">Track Order</button></div></div></footer>
+
+  <!-- Cart -->
+  <div id="overlay" onclick="toggleCart(false)" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+  <aside id="drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-[#FAF7F2] z-50 translate-x-full transition-transform flex flex-col"><div class="bg-espresso text-white p-5 flex justify-between"><div><h3 class="font-serif text-2xl">Your Gift Bag</h3><span id="drawerCount" class="text-xs text-[#E6C88B]">0 items</span></div><button onclick="toggleCart(false)" class="text-2xl">×</button></div><div id="cartItems" class="flex-1 overflow-auto p-5 space-y-3"></div><div id="cartFooter" class="hidden p-5 bg-white border-t space-y-3"><div class="flex justify-between text-sm"><span>Subtotal</span><b id="subtotal">₹0</b></div><div class="flex justify-between"><span class="font-bold">Total</span><b id="total" class="font-serif text-2xl text-maroon">₹0</b></div><button onclick="openCheckout()" class="w-full py-3 rounded-xl bg-gold text-espresso font-bold">Proceed to Checkout</button></div></aside>
+
+  <!-- Product modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4"><div class="bg-white rounded-3xl max-w-lg w-full p-5"><div class="flex justify-between"><h3 id="modalTitle" class="font-serif text-2xl font-bold"></h3><button onclick="closeModal('productModal')" class="text-2xl">×</button></div><img id="modalImage" class="w-full h-64 object-cover rounded-2xl mt-4"><p id="modalDesc" class="text-sm text-stone-600 mt-4"></p><input id="photoUpload" type="file" accept="image/*" class="hidden" onchange="previewPhoto(event)"><div id="photoPreview" class="hidden mt-4"></div><button id="modalAdd" class="mt-5 w-full py-3 rounded-xl bg-maroon text-white font-bold">Add to Gift Bag</button></div></div>
+
+  <!-- Checkout -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4"><form id="checkoutForm" onsubmit="placeOrder(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3"><div class="flex justify-between"><h3 class="font-serif text-2xl font-bold">Complete Order</h3><button type="button" onclick="closeModal('checkoutModal')" class="text-2xl">×</button></div><input id="name" required placeholder="Full name" class="w-full border rounded-xl px-3 py-2"><input id="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full border rounded-xl px-3 py-2"><textarea id="address" required placeholder="Full delivery address & pincode" class="w-full border rounded-xl px-3 py-2"></textarea><div class="bg-[#F2ECE2] border border-gold/40 rounded-xl p-4 text-center"><p class="text-sm">Pay to UPI: <b>uphaar@upi</b></p><p class="mt-2">Amount: <b id="payAmount" class="text-xl text-maroon">₹0</b></p><input id="utr" required minlength="8" placeholder="Enter UPI UTR / Transaction ID" class="mt-3 w-full border rounded-xl px-3 py-2 text-center font-mono"></div><button class="w-full py-3 rounded-xl bg-gold text-espresso font-bold">Submit Order</button></form></div>
+
+  <!-- Tracking -->
+  <div id="trackModal" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4"><div class="bg-white rounded-3xl max-w-lg w-full p-6"><div class="flex justify-between"><h3 class="font-serif text-2xl">Track Your Order</h3><button onclick="closeModal('trackModal')" class="text-2xl">×</button></div><input id="trackInput" oninput="renderTracking()" placeholder="Order ID or mobile number" class="mt-4 w-full border rounded-xl px-3 py-2"><div id="trackingList" class="mt-4 space-y-3"></div></div></div>
+
+<script>
+const products=[
+{id:1,name:'Royal Memory Photo Frame Trunk',tagline:'Gold Brass Frame + Belgian Truffles',category:'Custom Photo Frame',price:2199,mrp:2699,photo:true,badge:'Bestseller',image:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',desc:'Custom photo frame, Belgian chocolates and keepsake card.'},
+{id:2,name:'Cherished Moments Polaroid Box',tagline:'Velvet Chest + Fairy Lights',category:'Custom Photo Frame',price:1649,mrp:1999,photo:true,badge:'New',image:'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80',desc:'Personalized frame, dark chocolate truffles and fairy lights.'},
+{id:3,name:'Shahi Festive Brass Diya Trunk',tagline:'Diyas + Saffron Dry Fruits',category:'Festive',price:1999,mrp:2499,photo:false,badge:'Limited',image:'https://images.unsplash.com/photo-1605196560547-b2f728128355?auto=format&fit=crop&w=800&q=80',desc:'Handcrafted brass diyas and premium festive dry fruits.'},
+{id:4,name:'Wedding Rose Keepsake Box',tagline:'Photo Frame + Artisanal Spa',category:'Wedding',price:1849,mrp:2299,photo:true,badge:'Trending',image:'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80',desc:'Couple frame, rose candle and pralines.'},
+{id:5,name:'Belgian Coffee & Truffle Chest',tagline:'Arabica + Gold Mug',category:'Corporate',price:1599,mrp:1999,photo:false,badge:'Bestseller',image:'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80',desc:'Single-origin coffee, pralines and gold-rimmed mug.'},
+{id:6,name:'Midnight Birthday Trunk',tagline:'Brownies + Vanilla Candle',category:'Birthday',price:1399,mrp:1749,photo:false,badge:'Popular',image:'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',desc:'Fudgy brownies, chocolate bark and vanilla candle.'}
+];
+let cart=JSON.parse(localStorage.getItem('uphaarCart')||'[]');let orders=JSON.parse(localStorage.getItem('uphaarOrders')||'[]');let current=null;let uploaded='';
+const rupee=n=>'₹'+Number(n).toLocaleString('en-IN');
+function save(){localStorage.setItem('uphaarCart',JSON.stringify(cart));localStorage.setItem('uphaarOrders',JSON.stringify(orders))}
+function render(){const photo=products.filter(p=>p.photo);document.getElementById('spotlight').innerHTML=`<div class="bg-white/10 border border-gold/40 rounded-3xl p-4"><img src="${products[0].image}" class="w-full h-72 object-cover rounded-2xl"><div class="mt-4 flex justify-between items-center"><div><h3 class="font-serif text-xl">${products[0].name}</h3><p class="text-xs text-white/70">${products[0].tagline}</p></div><button onclick="openProduct(1)" class="px-4 py-2 rounded-xl bg-gold text-espresso text-xs font-bold">Personalize</button></div></div>`;document.getElementById('photoGrid').innerHTML=photo.map(p=>card(p,true)).join('');renderProducts();renderCart()} 
+function card(p,photo=false){return `<article class="card bg-white rounded-3xl border border-stone-200 overflow-hidden"><img src="${p.image}" class="w-full h-52 object-cover"><div class="p-5"><span class="text-[10px] font-bold text-maroon">${p.category}</span><h3 class="font-serif text-xl font-bold mt-1">${p.name}</h3><p class="text-xs text-stone-500 mt-1">${p.tagline}</p><div class="mt-4 flex items-end justify-between"><div><b class="text-maroon text-xl">${rupee(p.price)}</b><s class="text-xs text-stone-400 ml-1">${rupee(p.mrp)}</s></div><button onclick="openProduct(${p.id})" class="px-4 py-2 rounded-xl ${p.photo?'bg-gold text-espresso':'bg-espresso text-white'} text-xs font-bold">${p.photo?'Personalize':'Add to Bag'}</button></div></div></article>`}
+function renderProducts(){const cat=document.getElementById('category').value;document.getElementById('productGrid').innerHTML=products.filter(p=>cat==='All'||p.category===cat).map(p=>card(p)).join('')}
+function openProduct(id){current=products.find(p=>p.id===id);uploaded='';document.getElementById('modalTitle').textContent=current.name;document.getElementById('modalImage').src=current.image;document.getElementById('modalDesc').textContent=current.desc;const pu=document.getElementById('photoUpload'),pp=document.getElementById('photoPreview');pu.classList.toggle('hidden',!current.photo);pp.classList.add('hidden');document.getElementById('modalAdd').textContent=current.photo?'Upload Photo & Add':'Add to Gift Bag';const m=document.getElementById('productModal');m.classList.remove('hidden');m.classList.add('flex');if(current.photo)pu.click()}
+function previewPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=x=>{uploaded=x.target.result;const pp=document.getElementById('photoPreview');pp.innerHTML=`<img src="${uploaded}" class="w-full h-44 object-cover rounded-xl"><p class="text-xs text-stone-500 mt-2">Photo attached</p>`;pp.classList.remove('hidden')};r.readAsDataURL(f)}
+document.getElementById('modalAdd').onclick=()=>{if(!current)return;if(current.photo&&!uploaded){document.getElementById('photoUpload').click();return}cart.push({...current,qty:1,uploaded});save();renderCart();closeModal('productModal')};
+function renderCart(){const count=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cartCount').textContent=count;document.getElementById('drawerCount').textContent=count+' items';document.getElementById('cartItems').innerHTML=cart.length?cart.map((i,n)=>`<div class="bg-white border rounded-2xl p-3 flex gap-3"><img src="${i.uploaded||i.image}" class="w-16 h-16 object-cover rounded-xl"><div class="flex-1"><b class="text-sm">${i.name}</b><div class="flex justify-between mt-2"><b class="text-maroon">${rupee(i.price*i.qty)}</b><button onclick="removeCart(${n})" class="text-xs text-red-600">Remove</button></div></div></div>`).join(''):'<div class="text-center py-16 text-stone-500">Your gift bag is empty</div>';const total=cart.reduce((s,i)=>s+i.price*i.qty,0);document.getElementById('subtotal').textContent=rupee(total);document.getElementById('total').textContent=rupee(total);document.getElementById('cartFooter').classList.toggle('hidden',!cart.length)}
+function removeCart(n){cart.splice(n,1);save();renderCart()}function toggleCart(open){document.getElementById('drawer').classList.toggle('translate-x-full',!open);document.getElementById('overlay').classList.toggle('hidden',!open)}
+function closeModal(id){const m=document.getElementById(id);m.classList.add('hidden');m.classList.remove('flex')}
+function openCheckout(){if(!cart.length)return;toggleCart(false);document.getElementById('payAmount').textContent=rupee(cart.reduce((s,i)=>s+i.price*i.qty,0));document.getElementById('checkoutModal').classList.remove('hidden');document.getElementById('checkoutModal').classList.add('flex')}
+function placeOrder(e){e.preventEvent;if(!e)return;e.preventDefault();const order={id:'UPH'+Math.floor(1000+Math.random()*9000),name:name.value,phone:phone.value,address:address.value,utr:utr.value,total:cart.reduce((s,i)=>s+i.price*i.qty,0),status:'Pending Verification',items:cart.map(i=>({...i}))};orders.unshift(order);cart=[];save();renderCart();closeModal('checkoutModal');openTrack(order.id);alert('Order submitted! Your order is pending verification.')}
+function openTrack(id){if(id)document.getElementById('trackInput').value=id;renderTracking();document.getElementById('trackModal').classList.remove('hidden');document.getElementById('trackModal').classList.add('flex')}
+function renderTracking(){const q=document.getElementById('trackInput').value.trim().toLower;const list=orders.filter(o=>!q||o.id.toLowerCase().includes(q)||o.phone.includes(q));document.getElementById('trackingList').innerHTML=list.length?list.map(o=>`<div class="border rounded-2xl p-4"><b class="text-maroon">#${o.id}</b><span class="float-right text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">${o.status}</span><p class="text-xs mt-2">${o.items.map(i=>i.name+' × '+i.qty).join(', ')}</p><p class="text-xs mt-1"><b>Total:</b> ${rupee(o.total)}</p></div>`).join(''):'<p class="text-sm text-stone-500 text-center py-5">Enter your Order ID or mobile number.</p>'}
+render();
+</script>
+</body>
+</html>
